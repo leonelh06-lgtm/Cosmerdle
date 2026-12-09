@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cosmeredle</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="game-header">
+      <h1>Cosmeredle</h1>
+      <h2>Guess the mystery Cosmere character!</h2>
+    </header>
+    <h2>Select Completed Books</h2>
+    <div class="cosmere-container">
+      <div class="series-container">
+        <h3>Mistborn Era 1</h3>
+        <div class="book-container">
+          <input type="checkbox" id="final-empire" value="final-empire" /><label
+            for-="final-empire"
+            >The Final Empire</label
+          >
+        </div>
+        <div class="book-container">
+          <input
+            type="checkbox"
+            id="well-of-acension"
+            value="well-of-acension"
+          /><label for-="well-of-acension">The Well of Acension</label>
+        </div>
+        <div class="book-container">
+          <input type="checkbox" id="hero-of-ages" value="hero-of-ages" /><label
+            for-="hero-of-ages"
+            >The Hero of Ages</label
+          >
+        </div>
+      </div>
+      <div class="series-container">
+        <h3>Mistborn Era 2</h3>
+        <div class="book-container">
+          <input type="checkbox" id="alloy-of-law" value="alloy-of-law" /><label
+            for-="alloy-of-law"
+            >The Alloy of Law</label
+          >
+        </div>
+        <div class="book-container">
+          <input
+            type="checkbox"
+            id="shadows-of-self"
+            value="shadows-of-self"
+          /><label for-="shadows-of-self">Shadows of Self</label>
+        </div>
+        <div class="book-container">
+          <input
+            type="checkbox"
+            id="bands-of-mourning"
+            value="bands-of-mourning"
+          /><label for-="bands-of-mourning">The Bands of Mourning</label>
+        </div>
+        <div class="book-container">
+          <input type="checkbox" id="lost-metal" value="lost-metal" /><label
+            for-="lost-metal"
+            >The Lost Metal</label
+          >
+        </div>
+      </div>
+      <div class="series-container">
+        <h3>Mistborn Novellas</h3>
+        <div class="book-container">
+            <input
+            type="checkbox"
+            id="eleventh-metal"
+            value="eleventh-metal"
+          /><label for-="eleventh-metal">The Eleventh Metal</label>
+        </div>
+        <div class="book-container">
+            <input
+            type="checkbox"
+            id="secret-history"
+            value="secret-history"
+          /><label for-="secret-history">Mistborn: Secret History</label>
+        </div>
+        </div>
+        <div class="series-container">
+            <h3>Stormlight Archive</h3>
+            <div class="book-container">
+                <input
+            type="checkbox"
+            id="way-of-kings"
+            value="way-of-kings"
+          /><label for-="way-of-kings">The Way of Kings</label>
+            </div>
+            <div class="book-container">
+                <input
+            type="checkbox"
+            id="words-of-radiance"
+            value="words-of-radiance"
+          /><label for-="words-of-radiance">Words of Radiance</label>
+            </div>
+            <div class="book-container">
+                <input
+            type="checkbox"
+            id="oathbringer"
+            value="oathbringer"
+          /><label for-="oathbringer">Oathbringer</label>
+            </div>
+            <div class="book-container">
+                <input
+            type="checkbox"
+            id="rhythm-of-war"
+            value="rhythm-of-war"
+          /><label for-="rhythm-of-war">Rhythm of War</label>
+            </div>
+        </div>
+      </div>
+    </div>
+    <button class="book-button" type="button">
+      Click Here to Update Selection
+    </button>
+    <form class="guess-container">
+        <input type="text" id="character-input" placeholder="Enter a character name..." autocomplete="off"></input>
+        <button type="submit">Guess</button>
+    </form>
+
+  </body>
+</html>

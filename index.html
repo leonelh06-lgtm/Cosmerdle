@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cosmeredle</title>
     <link rel="stylesheet" href="style.css" />
+    <script src ="script.js" defer></script>
   </head>
   <body>
     <header class="game-header">
-      <h1>Cosmeredle</h1>
+      <h1 id = "title">Cosmeredle</h1>
       <h2>Guess the mystery Cosmere character!</h2>
     </header>
     <h2>Select Completed Books</h2>
@@ -119,8 +120,22 @@
     </button>
     <form class="guess-container">
         <input type="text" id="character-input" placeholder="Enter a character name..." autocomplete="off"></input>
-        <button type="submit">Guess</button>
+        <button id="guess-button" type="submit">Guess</button>
     </form>
+
+    <div id="victory-message" class="victory-message" hidden>You Win!
+      <div class="guess-counter"></div>
+      <button id="victory-button" type="button">Play Again.</button>
+    </div>
+
+    <div class="board-title">Guessing Board</div>
+    <div class = "game-board">
+      <div class ="board-heading">Character</div>
+      <div class ="board-heading">Gender</div>
+      <div class ="board-heading">Planet</div>
+      <div class ="board-heading">Species</div>
+      <div class ="board-heading">Abilities</div>
+    </div>
 
   </body>
 </html>

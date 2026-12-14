@@ -1,0 +1,26 @@
+{
+  "name": "cosmerdle",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leonelh06-lgtm/Cosmerdle.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/leonelh06-lgtm/Cosmerdle/issues"
+  },
+  "homepage": "https://github.com/leonelh06-lgtm/Cosmerdle#readme",
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

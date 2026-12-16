@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/leonelh06-lgtm/Cosmerdle#readme",
   "devDependencies": {
+    "typescript": "^7.0.2",
     "vite": "^8.4.2"
   }
 }

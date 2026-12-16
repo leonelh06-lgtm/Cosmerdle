@@ -1,33 +1,49 @@
-import { victoryScreen, textInput } from "/src/dom.js";
-import { getRandomNum } from "/src/utils.js";
-const atrList = ["name", "gender", "planet", "species", "abilities"];
+import { victoryScreen, textInput } from "./dom";
+import { getRandomNum, requireValue } from "./utils";
+import type { Character } from "./characters";
+const atrList: (keyof Character)[] = [
+  "name",
+  "gender",
+  "planet",
+  "species",
+  "abilities",
+];
 
-export function restartGame(document, goalChar, guessedCharacters, characters) {
+export function restartGame(
+  goalChar: Character,
+  guessedCharacters: Set<Character>,
+  characters: Character[],
+): Character {
   guessedCharacters.clear();
-  goalChar = characters[getRandomNum(0, characters.length)];
+  const newChar = characters[getRandomNum(0, characters.length)];
   victoryScreen.hidden = true;
   textInput.disabled = false;
   const allTiles = document.querySelectorAll(".tile");
   for (const tile of allTiles) {
     tile.remove();
   }
-  return goalChar;
+  return requireValue(newChar, "No character available.");
 }
 
 export function gradeTiles(
-  currentChar,
-  gameBoard,
-  goalChar,
-  guessedCharacters,
-) {
-  for (let i = 0; i < 5; i++) {
+  currentChar: Character,
+  gameBoard: HTMLElement,
+  goalChar: Character,
+  guessedCharacters: Set<Character>,
+): void {
+  for (const attribute of atrList) {
     const tile = document.createElement("div");
-    const attribute = atrList[i];
+    const value = currentChar[attribute];
+    if (Array.isArray(value)) {
+      tile.textContent = value.join(", ");
+    } else {
+      tile.textContent = value;
+    }
+
     tile.classList.add("tile");
     gameBoard.append(tile);
 
-    if (i == 0) {
-      tile.textContent = currentChar.name;
+    if (attribute == "name") {
       if (goalChar == currentChar) {
         tile.classList.add("correct");
       } else {
@@ -35,15 +51,13 @@ export function gradeTiles(
       }
       continue;
     }
-    if (i == 4) {
-      tile.textContent = currentChar.abilities.join(", ");
+    if (attribute == "abilities") {
       tile.classList.add(
         gradeAbilities(goalChar.abilities, currentChar.abilities),
       );
       guessedCharacters.add(currentChar);
       continue;
     }
-    tile.textContent = currentChar[attribute];
     if (goalChar[attribute] == currentChar[attribute]) {
       tile.classList.add("correct");
     } else {
@@ -53,10 +67,10 @@ export function gradeTiles(
 }
 
 export function handleVictory(
-  currentChar,
-  goalChar,
-  guessedCharacters,
-  guessCounter,
+  currentChar: Character,
+  goalChar: Character,
+  guessedCharacters: Set<Character>,
+  guessCounter: Element,
 ) {
   if (goalChar == currentChar) {
     guessCounter.textContent =
@@ -66,7 +80,7 @@ export function handleVictory(
   }
 }
 
-function gradeAbilities(goalAbs, currAbs) {
+function gradeAbilities(goalAbs: String[], currAbs: String[]) {
   if (
     goalAbs.length == currAbs.length &&
     goalAbs.every((val) => currAbs.includes(val))

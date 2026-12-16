@@ -1,22 +1,22 @@
-import {
-  characters,
-  characterMap,
-  guessedCharacters,
-} from "/src/characters.js";
-import { restartGame, gradeTiles, handleVictory } from "/src/game.js";
-import { getRandomNum } from "/src/utils.js";
-import * as dom from "./dom.js";
-let goalChar = characters[getRandomNum(0, characters.length)];
+import { characters, characterMap, guessedCharacters } from "./characters";
+import { restartGame, gradeTiles, handleVictory } from "./game";
+import { getRandomNum, requireValue } from "./utils";
+import * as dom from "./dom";
+let goalChar = requireValue(
+  characters[getRandomNum(0, characters.length)],
+  "GoalCharacter not foudn.",
+);
 
 dom.charInput.addEventListener("submit", (event) => {
   event.preventDefault();
   console.log(dom.textInput.value);
   let currentChar = characterMap.get(dom.textInput.value.trim().toLowerCase());
-  if (!characterMap.has(dom.textInput.value.trim().toLowerCase())) {
+  if (currentChar == undefined) {
     console.log("Invalid Character.");
     dom.textInput.value = "";
     return;
   }
+
   if (guessedCharacters.has(currentChar)) {
     console.log("Already Guessed.");
     dom.textInput.value = "";
@@ -32,5 +32,5 @@ dom.charInput.addEventListener("submit", (event) => {
 });
 
 dom.victoryButton.addEventListener("click", () => {
-  goalChar = restartGame(document, goalChar, guessedCharacters, characters);
+  goalChar = restartGame(goalChar, guessedCharacters, characters);
 });

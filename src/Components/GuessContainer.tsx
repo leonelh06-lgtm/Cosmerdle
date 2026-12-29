@@ -1,12 +1,16 @@
 import { useState } from "react";
 import type { SubmitEvent, ChangeEvent } from "react";
 
-export default function GuessContainer() {
+export interface GuessContainerProp {
+  onGuess: (guess: string) => void;
+}
+
+export default function GuessContainer(props: GuessContainerProp) {
   const [input, setInput] = useState("");
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    console.log(input);
+    props.onGuess(input);
     setInput("");
   }
 

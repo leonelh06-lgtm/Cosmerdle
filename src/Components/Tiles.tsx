@@ -1,4 +1,4 @@
-export default interface TileProp {
+export interface TileProp {
   value: string;
   grade: "correct" | "incorrect" | "similar";
 }

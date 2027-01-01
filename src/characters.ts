@@ -26,11 +26,20 @@ export const characters: Character[] = [
   },
   {
     name: "Dalinar Kholin",
-    aliases: ["dalinar"],
+    aliases: ["Dalinar", "Blackthorn"],
     gender: "Male",
     planet: "Roshar",
     species: "Human",
     abilities: ["Surgebinding", "Bondsmith"],
+  },
+
+  {
+    name: "Elend Venture",
+    aliases: ["Elend"],
+    gender: "Male",
+    planet: "Scadriel",
+    species: "Human",
+    abilities: ["None"],
   },
 ];
 

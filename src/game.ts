@@ -17,7 +17,6 @@ export function selectRandomCharacter(characters: Character[]): Character {
 export function gradeTiles(
   currentChar: Character,
   goalChar: Character,
-  guessedCharacters: Set<Character>,
 ): TileProp[] {
   const tiles: TileProp[] = [];
 
@@ -42,6 +41,8 @@ export function gradeTiles(
     } else if (tile.value === goalChar[atr]) {
       tile.grade = "correct";
     }
+
+    tiles.push(tile);
   }
 
   return tiles;
